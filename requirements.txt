@@ -1,0 +1,29 @@
+# Direct dependencies for training, dataset generation, QDarts, and the paper notebook.
+# Pip installs the transitive packages (solvers, Jupyter pieces, matplotlib backends).
+#
+# This file installs the CPU build of PyTorch from PyPI. For a CUDA build, install
+# this file first and then replace the wheel:
+#   pip install -r requirements.txt
+#   pip install --upgrade --force-reinstall torch torchvision --index-url https://download.pytorch.org/whl/cu124
+# setup.sh and setup.bat do that when TORCH_INDEX is set.
+
+numpy>=1.26
+scipy>=1.11
+matplotlib>=3.8
+h5py>=3.10
+pandas>=2.1
+scikit-learn>=1.3
+tqdm>=4.66
+Pillow>=13
+
+# QDarts linear programs. clarabel is imported directly, not only through cvxpy.
+cvxpy>=1.4
+clarabel>=0.7
+
+# Model. torchvision supplies the CNN building blocks.
+# Keep torch/torchvision/torchaudio on matching releases (security floor: torch>=2.10).
+torch>=2.10
+torchvision>=0.25
+
+# notebooks/paper_results.ipynb
+ipykernel>=6.29

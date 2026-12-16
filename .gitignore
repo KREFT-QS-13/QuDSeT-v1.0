@@ -1,0 +1,87 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv*/
+.cursor/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*.ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Project specific (local only)
+notes/**
+!notes/**/
+!notes/**/*.tex
+!notes/**/*.bib
+!notes/**/*.pdf
+!notes/**/*.png
+/papers/
+docs/
+all_datasets/
+all_configs/
+Results/
+Results_Final/
+Interp_results/
+test/
+generated_data/
+ALICE/
+ALICE-2/
+slurm_scripts/
+/figures/
+external/
+
+# Zenodo slots: keep the folders in git; ignore downloaded contents
+datasets/*
+!datasets/.gitkeep
+!datasets/README.md
+qudset_weights/*
+!qudset_weights/.gitkeep
+!qudset_weights/README.md
+
+# Local training outputs and regenerated figures
+results*/
+paper_figures/
+
+# OS
+.DS_Store
+*/.DS_Store*
+Thumbs.db
+
+# Logs
+*.log
+
+# Model checkpoints and saved models
+*.pth
+*.pt
+*.ckpt
+checkpoints/
+
+# Data files
+*.h5
+*.hdf5
+*.pkl
+*.pickle
+*.zip
+
+# Temporary files
+*.tmp
+*.temp

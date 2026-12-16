@@ -1,0 +1,103 @@
+{
+  "system": {
+    "Ndots": 3,
+    "Nsensors": 1,
+    "Ngates": 4,
+    "n_diamonds_factor": [
+      2.5,
+      5.0
+    ],
+    "resolution": [
+      128,
+      200
+    ],
+    "csd_center_offset_frac": [
+      0.1,
+      0.1
+    ],
+    "v0_fraction_range": [
+      0.3,
+      0.7
+    ],
+    "alpha_diag_dominance_margin": 1.0
+  },
+  "geometry": {
+    "d_mean_nm": 70.0,
+    "d_std_nm": 20.0,
+    "d_min_nm": 50.0,
+    "geometric_decay_nm": 50.0,
+    "base_geometry_positions": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0
+      ],
+      [
+        1.0,
+        0.0
+      ],
+      [
+        -1.0,
+        0.0
+      ]
+    ]
+  },
+  "sensor_config": {
+    "sensor_idx": 3,
+    "sensor_gate_idx": 3
+  },
+  "parasitic_capacitance": {
+    "C0_q_mean": 2.2e-17,
+    "C0_q_std": 6.5e-18,
+    "C0_s_mean": 1e-15,
+    "C0_s_std": 1e-16
+  },
+  "mutual_capacitance": {
+    "Cm_qq_mean": 4e-18,
+    "Cm_qq_std": 2e-18,
+    "Cm_sq_mean": 1.5e-18,
+    "Cm_sq_std": 5e-19
+  },
+  "gate_capacitance": {
+    "C_dg_diag_mean": 3e-18,
+    "C_dg_diag_std": 7e-19,
+    "C_dg_cross_rel_noise": 0.4,
+    "C_dg_sensor_gate_mean": 5e-18,
+    "C_dg_sensor_gate_std": 1e-18
+  },
+  "tunnel_coupling": {
+    "tc_max_meV": 0.13,
+    "d_dot_nm": 25,
+    "att_per_nm": 0.07
+  },
+  "measurement_noise": {
+    "sigma_rel_C": 0.03,
+    "sigma_rel_tc": 0.4,
+    "sigma_rel_Ec": 0.0
+  },
+  "CSD_generation": {
+    "number_of_realizations": 100,
+    "nearest_neighbors": false,
+    "Nconfigurations": 1,
+    "ks": null,
+    "system_name": "70-3L-N0-S1",
+    "path_to_end_folder": "datasets/test",
+    "use_sensor_signal": true,
+    "save_png_images": false
+  },
+  "qdarts": {
+    "temperature": 0.1,
+    "energy_range_factor": 1,
+    "sensor_detunings": [
+      0.1
+    ],
+    "noise_amplitude": {
+      "fast_noise": 0.0,
+      "slow_noise": 0.0
+    },
+    "peak_width_multiplier": 80
+  }
+}

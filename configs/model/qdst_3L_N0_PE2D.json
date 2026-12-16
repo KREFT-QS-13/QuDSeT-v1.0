@@ -1,0 +1,166 @@
+{
+  "paths": {
+    "dataset_path": "datasets/70-3L-N0-S1__1/",
+    "main_dir_results": "results_qdst/70-3L-N0-S1/",
+    "data_loader_workers": 2,
+    "dataloader_timeout": 500
+  },
+  "model": {
+    "name": "QDST-70-3L-N0-S1-PE2D",
+    "tasks": {
+      "E_c": {
+        "weight": 1.0,
+        "symmetric_offdiag": true
+      },
+      "alpha": {
+        "weight": 1.0,
+        "symmetric_offdiag": false
+      },
+      "tc_meV": {
+        "weight": 1.0,
+        "symmetric_offdiag": true,
+        "has_diagonal": false
+      }
+    },
+    "dropout": 0.1,
+    "n_dots": 3,
+    "use_geometry_pe": true,
+    "blind_test": false,
+    "image_encoder": {
+      "type": "cnn",
+      "pretrained": false,
+      "avgpool_size": [
+        8,
+        8
+      ],
+      "filters_per_layer": null,
+      "custom_cnn_layers": [
+        [
+          32,
+          3,
+          1,
+          1
+        ],
+        [
+          32,
+          3,
+          1,
+          1
+        ],
+        [
+          64,
+          3,
+          2,
+          1
+        ],
+        [
+          128,
+          3,
+          2,
+          1
+        ],
+        [
+          256,
+          3,
+          2,
+          1
+        ],
+        [
+          512,
+          3,
+          2,
+          1
+        ]
+      ]
+    },
+    "context_encoder": {
+      "use_context": true,
+      "no_offset": true,
+      "context_embedding_dim": 128,
+      "hidden_dims": [
+        128,
+        64
+      ]
+    },
+    "branch_fusion": {
+      "hidden_dims": [
+        512,
+        128
+      ],
+      "branch_embedding_dim": 256
+    },
+    "set_encoder": {
+      "encoder_type": "isab",
+      "num_layers": 4,
+      "num_heads": 8,
+      "num_inducing": 32,
+      "attn_dropout": 0.1,
+      "num_seed_vectors": 4
+    },
+    "decoder": {
+      "hidden_dims": [
+        512,
+        256,
+        64
+      ],
+      "mode": "cross_attention"
+    },
+    "positional_encoding": {
+      "pe_mode": "sinusoidal",
+      "pe_dim": 64,
+      "coord_dim": 2,
+      "input_pe_dim": null
+    }
+  },
+  "train": {
+    "batch_size": 32,
+    "epochs": 120,
+    "learning_rate": 0.0005,
+    "val_split": 0.15,
+    "test_split": 0.1,
+    "random_state": 42,
+    "epsilon": 0.1,
+    "use_scaling": true,
+    "use_lr_scheduler": true,
+    "img_cut_mask": {
+      "enabled": false,
+      "type": "points",
+      "reduce_factor": 3,
+      "offset": [
+        0,
+        0
+      ]
+    },
+    "img_size": 128,
+    "optimizer": {
+      "weight_decay": 5e-05,
+      "discriminative_lr": {
+        "enabled": true,
+        "encoder_lr_multiplier": 0.5,
+        "transformer_lr_multiplier": 0.5,
+        "decoder_lr_multiplier": 1.5
+      }
+    },
+    "lr_scheduler": {
+      "type": "cosine_warmup",
+      "warmup_epochs": 15,
+      "min_lr_ratio": 0.002
+    },
+    "early_stopping": {
+      "patience": 15,
+      "min_epochs": 20,
+      "min_delta": 0.01,
+      "ema_alpha": 0.25
+    },
+    "loss": {
+      "normalize_by_task_dim": false,
+      "grad_norm": {
+        "enabled": true,
+        "alpha": 1.5,
+        "weight_lr": 0.005,
+        "update_interval": 1,
+        "shared_parameters": "all"
+      }
+    }
+  }
+}
