@@ -206,4 +206,13 @@ For interactive scoring of an existing run directory, see [`notebooks/example.ip
 
 ## License and contact
 
-*[Add license and corresponding-author contact when the paper is submitted.]*
+Code in this repository is licensed under the
+[PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0/)
+(see [`LICENSE`](LICENSE)).
+
+Datasets and trained weights on Zenodo
+([DOI: 10.5281/zenodo.25245333](https://doi.org/10.5281/zenodo.25245333))
+are licensed under
+[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
+
+Non-commercial research use is welcome. For commercial use, contact the authors.
