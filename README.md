@@ -195,12 +195,24 @@ For interactive scoring of an existing run directory, see [`notebooks/example.ip
 
 ## Citation
 
+If you use this code, please cite the paper and, if you use the datasets or trained weights, the data release.
+
 ```bibtex
-@article{kreft2026qudset,
-  title   = {Learning quantum dot arrays from sets of charge stability diagrams},
-  author  = {B. Kreft, E. van Nieuwenburg, and J. Krzywda},
-  year    = {2026},
-  note    = {Update with venue, DOI, and the Zenodo data DOI when available}
+@misc{kreft2026qudset,
+  title         = {Learning Quantum Dot Arrays From Sets of Charge Stability Diagrams},
+  author        = {Kreft, Bartosz and van Nieuwenburg, Evert and Krzywda, Jan A.},
+  year          = {2026},
+  eprint        = {2612.26880},
+  archivePrefix = {arXiv},
+  doi           = {10.48550/arXiv.2612.26880}
+}
+
+@misc{kreft2026qudset_data,
+  title     = {Datasets and trained weights for "Learning Quantum Dot Arrays From Sets of Charge Stability Diagrams"},
+  author    = {Kreft, Bartosz and van Nieuwenburg, Evert and Krzywda, Jan A.},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25245333}
 }
 ```
 
